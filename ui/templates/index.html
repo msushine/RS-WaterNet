@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS-WaterNet · 海雾遥感图像数字水印与分发溯源</title>
+<link rel="icon" href="/brand.svg"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/lab.css"><script src="/lab.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body>
+<aside id="rail">
+  <a href="#home" class="brand"><img src="/brand.svg" alt=""><span>RS-WaterNet<small>遥感影像水印系统</small></span></a>
+  <nav id="nav" aria-label="主导航"></nav>
+  <div id="rail-foot"><div class="device"><div><i data-i="chip"></i><b id="device">加载模型</b></div><small id="gpu">正在连接本机服务</small></div>
+  <div class="foot-note"><i data-i="shield"></i> 仅本机运行</div></div>
+</aside>
+<button id="shade" aria-label="收起导航" hidden></button>
+<div class="workspace">
+<header><div class="inline"><button id="menu" class="bare" aria-label="导航菜单"><i data-i="menu"></i></button><h1 id="title">系统概览</h1></div>
+  <div class="inline"><span class="status" id="online">初始化中</span><span class="divider"></span>
+  <button class="bare" id="help"><i data-i="help"></i><span>使用说明</span></button></div>
+</header>
+<main>
+<section id="home" hidden>
+  <div class="hero">
+    <img id="scene" alt=""><div class="gridlines"></div><div class="scope"><span></span></div>
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> 海雾遥感影像</div>
+      <h2>数字水印与分发溯源</h2>
+      <p>为每份影像写入唯一编号，凭待检图像追溯分发记录。</p>
+      <div class="buttons"><a class="btn primary" href="#issue"><i data-i="layers"></i>嵌入水印</a>
+      <a class="btn glass" href="#verify"><i data-i="scan"></i>提取与溯源</a></div>
+    </div>
+    <div id="scene-note"></div>
+  </div>
+  <div id="overview-counts" class="count-row"></div>
+  <div class="dashboard">
+    <article class="panel"><div class="panel-title"><h3>最近分发</h3><a href="#records">全部记录 <i data-i="right"></i></a></div>
+      <div id="recent"></div></article>
+    <article class="panel"><div class="panel-title"><h3>独立测试 <small>V1 · 强度 8</small></h3><a href="#study">实验分析 <i data-i="right"></i></a></div>
+      <div id="overview-study"></div></article>
+  </div>
+  <article class="panel flowbox"><div class="panel-title"><h3>水印工作流程</h3><a href="#lab">测试鲁棒性 <i data-i="right"></i></a></div><div id="flow"></div></article>
+</section>
+<section id="issue" hidden>
+  <div class="intro"><div><h2>生成水印副本</h2><p>选择原图并登记接收方。只有通过 PNG 存盘回读自检的副本才能分发。</p></div></div>
+  <div class="desk">
+  <form class="panel control" id="issue-form">
+    <h3>分发设置</h3>
+    <div class="seg" id="source-mode"><button type="button" data-mode="sample" class="active">训练集样例</button><button type="button" data-mode="upload">本地上传</button></div>
+    <div id="samples"><label for="sample">观测日期与时间</label><select id="sample"></select><div id="thumbs"></div></div>
+    <label class="drop" id="source-drop" hidden><input type="file" id="source-file" accept="image/png,image/jpeg"><i data-i="upload"></i><strong>选择或拖入原图</strong><small>1024 × 1024 · RGB / 不透明 RGBA<br>PNG 或 JPEG · 最大 16 MB</small></label>
+    <label for="who">接收方 <em>*</em></label>
+    <input type="text" id="who" required maxlength="64" placeholder="例如，海洋监测中心" autocomplete="off">
+    <label for="method">水印算法</label>
+    <select id="method"><option value="v1">RS-WaterNet V1 · 强度 8</option><option value="v2">RS-WaterNet V2 · 强度 10</option><option value="dct">DCT-QIM · 步长 19</option></select>
+    <p class="hint" id="method-note"></p>
+    <button class="btn primary block" type="submit" id="issue-btn"><i data-i="layers"></i>生成水印副本</button>
+    <div class="note" id="issue-note" role="status"></div>
+  </form>
+  <article class="panel compare">
+    <div class="panel-title"><h3>影像对比</h3><button class="link glossary"><i data-i="help"></i> 指标说明</button></div>
+    <div class="pair"><div id="cover"></div><div id="marked"></div></div>
+    <div id="issue-result"></div>
+  </article>
+  </div>
+</section>
+<section id="verify" hidden>
+  <div class="intro"><div><h2>盲提取与来源核验</h2><p>只需待检图像。系统从像素中读取编号，查询登记库，再核对原始文件字节。</p></div></div>
+  <div class="desk verify-desk">
+    <form id="verify-form" class="panel control">
+      <h3>待检图像</h3>
+      <label class="drop tall" id="verify-drop"><input id="verify-file" type="file" accept="image/png,image/jpeg"><i data-i="upload"></i><strong>选择或拖入待检图像</strong><small>PNG 或 JPEG · 最大 16 MB<br>宽高各不超过 4096 像素</small></label>
+      <div id="verify-preview"></div>
+      <div class="buttons" id="verify-shortcuts"></div>
+      <label for="decoder">解码方式</label>
+      <select id="decoder"><option value="auto">自动核验 · 全部算法</option><option value="net">RS-WaterNet V1 / V2</option><option value="dct">DCT-QIM · 步长 19</option></select>
+      <button id="verify-btn" class="btn primary block" type="submit"><i data-i="scan"></i>开始提取</button>
+      <div id="verify-note" class="note" role="status"></div>
+    </form>
+    <article class="panel"><div class="panel-title"><h3>核验结果</h3><button class="link glossary"><i data-i="help"></i> 指标说明</button></div>
+      <div id="verdict" aria-live="polite"></div>
+      <div class="tip"><i data-i="info"></i>核验结果仅提供副本来源线索，不能单独据此认定泄露责任。</div>
+    </article>
+  </div>
+</section>
+<section id="lab" hidden>
+
+  <div class="intro"><div><h2>传播失真与恢复</h2><p>用单张图像观察失真影响。这里的测试与正式实验数据分开。</p></div>
+   <button class="btn glossary"><i data-i="help"></i>指标说明</button></div>
+  <div class="tabs" id="lab-tabs"><button class="active" data-mode="personal">我的副本</button><button data-mode="cases">经典案例</button><button data-mode="compare">三算法对比</button></div>
+  <div id="mode-cases" hidden>
+    <div id="case-cards"></div>
+    <div class="note" role="status" id="cases-note"></div>
+    <div id="cases-result"></div>
+  </div>
+  <div id="mode-compare" hidden>
+   <form id="compare-form" class="panel">
+    <div class="compare-tools">
+     <label>对比原图<select id="cmp-source"></select></label>
+     <label>统一编号<input id="cmp-uid" value="79EA76F2B" required maxlength="9" pattern="[a-fA-F0-9]{9}" title="请输入 9 位十六进制编号"></label>
+     <label>失真条件<select id="cmp-condition"></select></label>
+     <button class="btn primary" id="cmp-run"><i data-i="play"></i>运行对比</button>
+    </div>
+    <div class="buttons compare-input"><label class="btn file-picker"><i data-i="upload"></i>上传原图<input id="cmp-file" type="file" accept="image/jpeg,image/png"></label>
+    <small id="cmp-file-name">也可以使用本地 1024 × 1024 RGB 或不透明 RGBA 图片。</small></div>
+    <div id="cmp-explain" class="explain"></div>
+    <div id="compare-note" role="status" class="note"></div>
+   </form>
+   <div id="compare-result"></div>
+  </div>
+  <div id="mode-personal">
+  <div id="lab-empty"></div>
+  <div id="lab-ui">
+    <article class="panel">
+      <div class="lab-tools">
+        <label>分发副本<select id="lab-id"></select></label>
+        <label>失真条件<select id="condition"></select></label>
+        <button id="run-one" class="btn primary"><i data-i="play"></i>模拟并提取</button>
+        <button id="run-all" class="btn"><i data-i="grid"></i>测试全部 14 项</button>
+      </div>
+      <div class="explain" id="lab-explain"></div>
+      <div id="lab-note" role="status" class="note"></div>
+      <div class="triplet"><div id="lab-source"></div><div id="lab-copy"></div><div id="lab-output"></div></div>
+      <div id="lab-result"></div>
+    </article>
+    <article class="panel spaced" id="lab-log" hidden></article>
+  </div>
+  </div>
+</section>
+<section id="records" hidden>
+  <div class="intro"><div><h2>分发登记库</h2><p>仅列出通过存盘自检的本机演示副本。同一张原图可对应多条分发记录。</p></div>
+  <a href="#issue" class="btn primary"><i data-i="plus"></i>新建分发</a></div>
+  <article class="panel">
+    <div class="panel-title flexwrap"><h3>有效记录 <small id="record-total"></small></h3><div class="inline"><div class="search"><i data-i="search"></i><input type="search" id="query" placeholder="搜索编号、接收方或文件名" aria-label="搜索记录"></div>
+    <button class="btn" id="refresh"><i data-i="refresh"></i>刷新</button></div></div>
+    <div id="history"></div><div id="pager"></div>
+  </article>
+</section>
+<section id="study" hidden>
+  <div class="intro"><div><h2>对比与消融实验</h2><p>读取已归档的实验结果。每个集合有 101 张原图，每图 3 份登记副本，每个条件共 303 份正例。</p></div><button class="btn glossary"><i data-i="help"></i>指标说明</button></div>
+  <div class="tabs" id="study-tabs"><button data-tab="compare" class="active">算法对比</button><button data-tab="robust">鲁棒性分析</button><button data-tab="ablate">消融实验</button><button data-tab="test">独立测试</button></div>
+  <div id="study-content"></div>
+</section>
+<div id="fatal" class="panel" hidden></div>
+</main>
+</div>
+<dialog id="modal"><div class="panel-title"><h3 id="modal-title"></h3><button class="bare" id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

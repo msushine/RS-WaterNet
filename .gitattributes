@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.pt binary
+# 实验源码摘要和报告按原始字节计算，禁止 Git 自动改写。
+rswater/*.py -text
+rswater/study/*.py -text
+tests/*.py -text
+configs/*.json -text
+results/report/* -text

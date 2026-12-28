@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "initialization": "spatial",
+  "start_strength": 32.0,
+  "warmup_min": 200,
+  "window": 20,
+  "windows_to_pass": 2,
+  "max_ber": 0.15,
+  "transition_steps": 400,
+  "final_steps": 200,
+  "final_mse_weight": 100.0,
+  "robust_ramp_steps": 200,
+  "robust_mse_weight": 400.0,
+  "robust_ssim_weight": 0.5,
+  "max_grad_norm": 5.0
+}

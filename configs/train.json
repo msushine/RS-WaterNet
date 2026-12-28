@@ -1,0 +1,14 @@
+{
+  "seed": 2026,
+  "device": "cuda",
+  "amp": true,
+  "batch_size": 4,
+  "accumulate": 1,
+  "workers": 0,
+  "strength": 8.0,
+  "weight_decay": 0.0001,
+  "benchmark_steps": 100,
+  "epochs": {"A": 15, "B": 15, "C": 40},
+  "lr": {"A": 0.0005, "B": 0.00015, "C": 0.0001},
+  "patience": 6
+}
